@@ -24,6 +24,8 @@ from pathlib import Path
 import base64
 import extract_msg  # pip install extract-msg
 
+# Set to True to use GO's PDF conversion again
+USE_GO_CONVERSION = False
 
 # ---------------------------------------------------------------------------
 # NEW HELPER: extract attachments from .eml or .msg and return metadata list
@@ -318,7 +320,7 @@ def invoke_PrepareEachDocumentToUpload(Arguments_PrepareEachDocumentToUpload, or
                     download_file(file_path, ByteResult, DokumentID, GoUsername, GoPassword, orchestrator_connection)
 
                 else:
-                    ByteResult = GOPDFConvert(DokumentID, VersionUI, GoUsername, GoPassword)
+                    ByteResult = GOPDFConvert(DokumentID, VersionUI, GoUsername, GoPassword) if USE_GO_CONVERSION else b""
                     # email_extensions = ["eml", "msg"]
                     # if DokumentType.lower() in email_extensions:
                     #     orchestrator_connection.log_info("Email format detected – skipping GO-conversion")
